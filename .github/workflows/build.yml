@@ -3,6 +3,7 @@ name: Build
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -10,7 +11,7 @@ permissions:
 
 jobs:
   ios:
-    name: Build unsigned iOS .ipa
+    name: Build unsigned iOS app (.ipa)
     runs-on: macos-latest
     steps:
       - name: Check out repository
@@ -26,21 +27,24 @@ jobs:
         run: |
           xcodebuild -project SelavuDiary.xcodeproj -scheme SelavuDiary -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
 
-      - name: Package unsigned .ipa
+      - name: Package .ipa
         run: |
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/SelavuDiary.app Payload/
-          ditto -c -k --sequesterRsrc --keepParent Payload SelavuDiary.ipa
+          zip -r SelavuDiary.ipa Payload
+          ditto -c -k --sequesterRsrc --keepParent build/Build/Products/Release-iphoneos/SelavuDiary.app SelavuDiary-unsigned.zip
 
       - name: Upload iOS artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SelavuDiary-ipa
-          path: SelavuDiary.ipa
+          name: SelavuDiary-iOS
+          path: |
+            SelavuDiary.ipa
+            SelavuDiary-unsigned.zip
           if-no-files-found: error
 
   android:
-    name: Build Android .apk
+    name: Build Android app (.apk)
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -50,15 +54,13 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
+      - name: Download Gradle 8.7
+        run: |
+          curl -sL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          echo "/tmp/gradle-8.7/bin" >> "$GITHUB_PATH"
 
       - name: Build debug APK
         working-directory: android
@@ -70,27 +72,28 @@ jobs:
       - name: Upload Android artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SelavuDiary-apk
+          name: SelavuDiary-Android
           path: SelavuDiary.apk
           if-no-files-found: error
 
   publish:
-    name: Attach .ipa and .apk to release v1.0.0
+    name: Attach .ipa and .apk to release
     needs: [ios, android]
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Download iOS artifact
         uses: actions/download-artifact@v4
         with:
-          name: SelavuDiary-ipa
+          name: SelavuDiary-iOS
 
       - name: Download Android artifact
         uses: actions/download-artifact@v4
         with:
-          name: SelavuDiary-apk
+          name: SelavuDiary-Android
 
-      - name: Attach both files to release v1.0.0
+      - name: Attach to release v1.0.0
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload v1.0.0 SelavuDiary.ipa SelavuDiary.apk --repo "${{ github.repository }}" --clobber
+          gh release upload v1.0.0 SelavuDiary.ipa SelavuDiary.apk --repo "$GITHUB_REPOSITORY" --clobber
