@@ -67,9 +67,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: SelavuDiary-Android
-      - name: Create/update v1.0.1 release with both files
+      - name: Create/update v1.0.2 release with both files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.0.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create v1.0.1 --repo "$GITHUB_REPOSITORY" --title "Selavu Diary v1.0.1" --notes "Colourful premium UI + new app icon. Free, no login, no payments. Android: install the .apk directly. iPhone: .ipa is unsigned — sign with your own Apple ID (e.g. AltStore) to sideload."
-          gh release upload v1.0.1 SelavuDiary.ipa SelavuDiary.apk --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view v1.0.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create v1.0.2 --repo "$GITHUB_REPOSITORY" --title "Selavu Diary v1.0.2" --notes "Colourful premium UI + new app icon. Free, no login, no payments. Android: install the .apk directly. iPhone: .ipa is unsigned — sign with your own Apple ID (e.g. AltStore) to sideload."
+          gh release upload v1.0.2 SelavuDiary.ipa SelavuDiary.apk --repo "$GITHUB_REPOSITORY" --clobber
