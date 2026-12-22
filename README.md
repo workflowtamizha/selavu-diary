@@ -1,3 +1,4 @@
+
 # Selavu Diary
 
 An original, free money-diary app for iOS 17, built with SwiftUI by Workflow Tamizha.

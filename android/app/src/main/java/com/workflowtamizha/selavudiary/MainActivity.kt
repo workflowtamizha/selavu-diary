@@ -3,6 +3,7 @@ package com.workflowtamizha.selavudiary
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.text.InputType
 import android.view.ViewGroup
@@ -38,6 +39,7 @@ class MainActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(48, 64, 48, 48)
+            background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Color.rgb(0,150,150), Color.rgb(0,110,180), Color.rgb(110,70,200)))
         }
         val scroll = ScrollView(this)
         scroll.addView(root)
@@ -46,7 +48,7 @@ class MainActivity : Activity() {
         root.addView(TextView(this).apply {
             text = "Selavu Diary"
             textSize = 30f
-            setTextColor(Color.rgb(0, 105, 105))
+            setTextColor(Color.WHITE)
         })
         root.addView(TextView(this).apply {
             text = "Free money diary • No login • No payments"

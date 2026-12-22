@@ -109,7 +109,7 @@ struct ContentView: View {
             StatsView().tabItem { Label("Stats", systemImage: "chart.bar.fill") }
             MoreView().tabItem { Label("More", systemImage: "gearshape.fill") }
         }
-        .tint(.teal)
+        .tint(.purple)
     }
 }
 
@@ -172,8 +172,9 @@ struct HomeView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(20)
-                    .background(LinearGradient(colors: [.teal, .indigo], startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .clipShape(RoundedRectangle(cornerRadius: 22))
+                    .background(LinearGradient(colors: [.teal, .cyan, .indigo, .purple], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .clipShape(RoundedRectangle(cornerRadius: 28))
+                    .shadow(color: .purple.opacity(0.35), radius: 18, y: 8)
 
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
@@ -188,7 +189,7 @@ struct HomeView: View {
                              "\(money(max(budget - store.monthExpense, 0), symbol: symbol)) left this month")
                             .font(.caption).foregroundStyle(.secondary)
                     }
-                    .padding().background(Color(.secondarySystemBackground)).clipShape(RoundedRectangle(cornerRadius: 16))
+                    .padding().background(Color.white.opacity(0.85)).clipShape(RoundedRectangle(cornerRadius: 16))
 
                     HStack {
                         Text("Recent").font(.headline)
@@ -205,11 +206,12 @@ struct HomeView: View {
                                 Divider()
                             }
                         }
-                        .padding(.horizontal).background(Color(.secondarySystemBackground)).clipShape(RoundedRectangle(cornerRadius: 16))
+                        .padding(.horizontal).background(Color.white.opacity(0.85)).clipShape(RoundedRectangle(cornerRadius: 16))
                     }
                 }
                 .padding()
             }
+            .background(LinearGradient(colors: [Color.teal.opacity(0.18), Color.purple.opacity(0.18), Color.orange.opacity(0.14)], startPoint: .topLeading, endPoint: .bottomTrailing).ignoresSafeArea())
             .navigationTitle("Selavu Diary")
             .toolbar {
                 Button { showingAdd = true } label: { Image(systemName: "plus.circle.fill").font(.title2) }
@@ -249,6 +251,7 @@ struct HistoryView: View {
                 }
                 .onDelete { store.delete(at: $0, from: filtered) }
             }
+            .background(LinearGradient(colors: [Color.teal.opacity(0.16), Color.purple.opacity(0.16), Color.orange.opacity(0.12)], startPoint: .topLeading, endPoint: .bottomTrailing).ignoresSafeArea())
             .navigationTitle("History")
             .searchable(text: $search, prompt: "Search title, category, note")
             .toolbar {
@@ -350,6 +353,7 @@ struct StatsView: View {
                     LabeledContent("Monthly recurring", value: "\(store.items.filter { $0.recurring }.count)")
                 }
             }
+            .background(LinearGradient(colors: [Color.teal.opacity(0.16), Color.purple.opacity(0.16), Color.orange.opacity(0.12)], startPoint: .topLeading, endPoint: .bottomTrailing).ignoresSafeArea())
             .navigationTitle("Stats")
         }
     }
@@ -403,6 +407,7 @@ struct MoreView: View {
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             }
+            .background(LinearGradient(colors: [Color.teal.opacity(0.16), Color.purple.opacity(0.16), Color.orange.opacity(0.12)], startPoint: .topLeading, endPoint: .bottomTrailing).ignoresSafeArea())
             .navigationTitle("More")
             .confirmationDialog("Delete all entries?", isPresented: $confirmClear, titleVisibility: .visible) {
                 Button("Delete everything", role: .destructive) { store.clearAll() }
