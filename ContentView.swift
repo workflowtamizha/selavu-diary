@@ -132,11 +132,11 @@ enum SD {
     static let pink = Color(hex: 0xEC4899)
     static let amber = Color(hex: 0xF59E0B)
     static let orange = Color(hex: 0xF97316)
-    static let hero = LinearGradient(colors: [Color(hex: 0x0F766E), Color(hex: 0x2563EB), Color(hex: 0x7C3AED), Color(hex: 0xDB2777)],
+    static let hero = LinearGradient(colors: [Color(hex: 0x115E59), Color(hex: 0x1D4ED8), Color(hex: 0x6D28D9), Color(hex: 0xBE185D)],
                                      startPoint: .topLeading, endPoint: .bottomTrailing)
-    static let accent = LinearGradient(colors: [cyan, violet, pink], startPoint: .leading, endPoint: .trailing)
-    static let income = LinearGradient(colors: [mint, teal], startPoint: .leading, endPoint: .trailing)
-    static let expense = LinearGradient(colors: [amber, orange, coral], startPoint: .leading, endPoint: .trailing)
+    static let accent = LinearGradient(colors: [Color(hex: 0x0284C7), violet, Color(hex: 0xDB2777)], startPoint: .leading, endPoint: .trailing)
+    static let income = LinearGradient(colors: [Color(hex: 0x059669), Color(hex: 0x0F766E)], startPoint: .leading, endPoint: .trailing)
+    static let expense = LinearGradient(colors: [Color(hex: 0xB45309), Color(hex: 0xEA580C), Color(hex: 0xE11D48)], startPoint: .leading, endPoint: .trailing)
 }
 
 func categoryColors(_ c: String) -> [Color] {
@@ -176,14 +176,15 @@ struct AppBackground: View {
         ZStack {
             LinearGradient(colors: [Color(hex: 0x070B1E), Color(hex: 0x131038), Color(hex: 0x0B2B33), Color(hex: 0x2A1030)],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
-            Circle().fill(SD.violet.opacity(0.55)).frame(width: 340, height: 340)
+            Circle().fill(SD.violet.opacity(0.30)).frame(width: 340, height: 340)
                 .blur(radius: 90).offset(x: -150, y: -320)
-            Circle().fill(SD.teal.opacity(0.45)).frame(width: 300, height: 300)
+            Circle().fill(SD.teal.opacity(0.26)).frame(width: 300, height: 300)
                 .blur(radius: 95).offset(x: 170, y: -120)
-            Circle().fill(SD.pink.opacity(0.35)).frame(width: 280, height: 280)
+            Circle().fill(SD.pink.opacity(0.20)).frame(width: 280, height: 280)
                 .blur(radius: 100).offset(x: 140, y: 360)
-            Circle().fill(SD.amber.opacity(0.22)).frame(width: 220, height: 220)
+            Circle().fill(SD.amber.opacity(0.12)).frame(width: 220, height: 220)
                 .blur(radius: 90).offset(x: -170, y: 300)
+            Color.black.opacity(0.30)
         }
         .ignoresSafeArea()
     }
@@ -195,7 +196,7 @@ struct GlassCard: ViewModifier {
         content
             .background(
                 RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .fill(LinearGradient(colors: [Color.white.opacity(0.14), Color.white.opacity(0.06)],
+                    .fill(LinearGradient(colors: [Color(hex: 0x1B2148).opacity(0.94), Color(hex: 0x101736).opacity(0.96)],
                                          startPoint: .topLeading, endPoint: .bottomTrailing))
             )
             .overlay(
@@ -218,7 +219,7 @@ struct SectionHeader: View {
             Text(title).font(.title3.weight(.bold)).foregroundStyle(.white)
             Spacer()
             if let trailing {
-                Text(trailing).font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.65))
+                Text(trailing).font(.footnote.weight(.semibold)).foregroundStyle(.white)
                     .padding(.horizontal, 10).padding(.vertical, 5)
                     .background(Capsule().fill(Color.white.opacity(0.12)))
             }
@@ -253,10 +254,10 @@ struct Chip: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                if let icon { Image(systemName: icon).font(.caption.weight(.bold)) }
-                Text(label).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                if let icon { Image(systemName: icon).font(.footnote.weight(.bold)) }
+                Text(label).font(.subheadline.weight(.semibold)).lineLimit(2).multilineTextAlignment(.center).minimumScaleFactor(0.85)
             }
-            .foregroundStyle(selected ? Color.white : Color.white.opacity(0.75))
+            .foregroundStyle(selected ? Color.white : Color.white)
             .frame(maxWidth: fill ? .infinity : nil)
             .padding(.horizontal, 14).padding(.vertical, 9)
             .background {
@@ -295,25 +296,25 @@ struct TxRow: View {
         HStack(spacing: 14) {
             CategoryAvatar(category: tx.category)
             VStack(alignment: .leading, spacing: 3) {
-                Text(tx.title).font(.body.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
+                Text(tx.title).font(.body.weight(.semibold)).foregroundStyle(.white).lineLimit(2).fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 5) {
-                    Text(tx.category).font(.caption.weight(.bold))
+                    Text(tx.category).font(.footnote.weight(.bold))
                         .foregroundStyle(categoryColors(tx.category)[0])
-                    Text("• \(tx.account)").font(.caption).foregroundStyle(.white.opacity(0.6))
+                    Text("• \(tx.account)").font(.footnote.weight(.semibold)).foregroundStyle(.white)
                     if tx.recurring {
                         Label("Monthly", systemImage: "repeat")
-                            .font(.caption2.weight(.bold)).foregroundStyle(SD.cyan)
+                            .font(.footnote.weight(.bold)).foregroundStyle(SD.cyan)
                     }
                 }
                 Text(tx.date.formatted(date: .abbreviated, time: .omitted))
-                    .font(.caption2).foregroundStyle(.white.opacity(0.45))
+                    .font(.footnote.weight(.semibold)).foregroundStyle(.white)
             }
             Spacer(minLength: 8)
             Text((tx.type == .income ? "+" : "−") + money(tx.amount, symbol: symbol))
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(tx.type == .income ? SD.mint : SD.coral)
                 .padding(.horizontal, 10).padding(.vertical, 6)
-                .background(Capsule().fill((tx.type == .income ? SD.mint : SD.coral).opacity(0.16)))
+                .background(Capsule().fill((tx.type == .income ? SD.mint : SD.coral).opacity(0.30)))
         }
         .padding(14)
         .glassCard(radius: 20)
@@ -332,7 +333,7 @@ struct EmptyState: View {
                 Image(systemName: icon).font(.title).foregroundStyle(.white)
             }
             Text(title).font(.headline).foregroundStyle(.white)
-            Text(message).font(.subheadline).foregroundStyle(.white.opacity(0.65))
+            Text(message).font(.subheadline).foregroundStyle(.white)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity).padding(28).glassCard()
@@ -382,7 +383,7 @@ struct HomeView: View {
                             .font(.headline).foregroundStyle(.white)
                             .frame(maxWidth: .infinity).padding(.vertical, 16)
                             .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(SD.accent))
-                            .shadow(color: SD.violet.opacity(0.55), radius: 16, y: 8)
+                            .shadow(color: SD.violet.opacity(0.30), radius: 16, y: 8)
                     }
                     .buttonStyle(.plain)
 
@@ -423,17 +424,17 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     Text("✦ SELAVU DIARY")
-                        .font(.caption.weight(.heavy)).tracking(1.6).foregroundStyle(.white.opacity(0.9))
+                        .font(.footnote.weight(.heavy)).tracking(1.6).foregroundStyle(.white)
                     Spacer()
                     Text(Date().formatted(.dateTime.month(.abbreviated).year()))
-                        .font(.caption.weight(.bold)).foregroundStyle(.white)
+                        .font(.footnote.weight(.bold)).foregroundStyle(.white)
                         .padding(.horizontal, 10).padding(.vertical, 5)
                         .background(Capsule().fill(Color.white.opacity(0.22)))
                 }
-                Text("Total balance").font(.subheadline.weight(.medium)).foregroundStyle(.white.opacity(0.85))
+                Text("Total balance").font(.subheadline.weight(.medium)).foregroundStyle(.white)
                 Text(money(store.balance, symbol: symbol))
                     .font(.system(size: 44, weight: .heavy, design: .rounded))
-                    .foregroundStyle(.white).minimumScaleFactor(0.6).lineLimit(1)
+                    .foregroundStyle(.white).minimumScaleFactor(0.8).lineLimit(1)
                     .shadow(color: .black.opacity(0.25), radius: 8, y: 4)
                 HStack(spacing: 12) {
                     heroPill(title: "Income", value: money(store.monthIncome, symbol: symbol),
@@ -442,7 +443,7 @@ struct HomeView: View {
                              icon: "arrow.up.right", tint: Color(hex: 0xFDBA74))
                 }
                 Text("This month • Today spent \(money(store.todayExpense, symbol: symbol))")
-                    .font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.85))
+                    .font(.footnote.weight(.medium)).foregroundStyle(.white)
             }
             .padding(22)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -452,15 +453,15 @@ struct HomeView: View {
         .overlay(RoundedRectangle(cornerRadius: 32, style: .continuous)
             .stroke(Color.white.opacity(0.35), lineWidth: 1))
         .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
-        .shadow(color: SD.violet.opacity(0.55), radius: 24, y: 14)
+        .shadow(color: SD.violet.opacity(0.30), radius: 24, y: 14)
     }
 
     private func heroPill(title: String, value: String, icon: String, tint: Color) -> some View {
         HStack(spacing: 9) {
-            Image(systemName: icon).font(.caption.weight(.heavy)).foregroundStyle(tint)
+            Image(systemName: icon).font(.footnote.weight(.heavy)).foregroundStyle(tint)
                 .frame(width: 28, height: 28).background(Circle().fill(Color.white.opacity(0.22)))
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.caption2.weight(.semibold)).foregroundStyle(.white.opacity(0.8))
+                Text(title).font(.footnote.weight(.semibold)).foregroundStyle(.white)
                 Text(value).font(.subheadline.weight(.bold)).foregroundStyle(.white).lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
@@ -483,18 +484,18 @@ struct HomeView: View {
                     .shadow(color: SD.teal.opacity(0.6), radius: 8)
                 VStack(spacing: 0) {
                     Text("\(Int(budgetProgress * 100))%").font(.headline.weight(.heavy)).foregroundStyle(.white)
-                    Text("used").font(.caption2).foregroundStyle(.white.opacity(0.6))
+                    Text("used").font(.footnote.weight(.semibold)).foregroundStyle(.white)
                 }
             }
             VStack(alignment: .leading, spacing: 8) {
                 Text("Monthly budget").font(.headline).foregroundStyle(.white)
                 Text("\(money(store.monthExpense, symbol: symbol)) of \(money(budget, symbol: symbol))")
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(.white.opacity(0.8))
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
                 GradientBar(fraction: budgetProgress,
                             gradient: budgetProgress > 0.9 ? SD.expense : SD.income, height: 9)
                 Text(budgetProgress >= 1 ? "Budget full — selavu careful!" :
                      "\(money(max(budget - store.monthExpense, 0), symbol: symbol)) left this month")
-                    .font(.caption.weight(.medium))
+                    .font(.footnote.weight(.medium))
                     .foregroundStyle(budgetProgress >= 1 ? SD.coral : SD.mint)
             }
             Spacer(minLength: 0)
@@ -508,8 +509,8 @@ struct HomeView: View {
                 .frame(width: 36, height: 36)
                 .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(gradient))
             Text(value).font(.title3.weight(.heavy)).foregroundStyle(.white)
-                .lineLimit(1).minimumScaleFactor(0.65)
-            Text(title).font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.65))
+                .lineLimit(1).minimumScaleFactor(0.8)
+            Text(title).font(.footnote.weight(.medium)).foregroundStyle(.white)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16).glassCard(radius: 22)
@@ -633,7 +634,7 @@ struct StatsView: View {
                     SectionHeader(title: "This month by category")
                     VStack(spacing: 16) {
                         if byCategory.isEmpty {
-                            Text("No expenses this month yet.").foregroundStyle(.white.opacity(0.65))
+                            Text("No expenses this month yet.").foregroundStyle(.white)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         ForEach(byCategory, id: \.0) { name, total in
@@ -644,7 +645,7 @@ struct StatsView: View {
                                     Spacer()
                                     if store.monthExpense > 0 {
                                         Text("\(Int(total / store.monthExpense * 100))%")
-                                            .font(.caption.weight(.bold))
+                                            .font(.footnote.weight(.bold))
                                             .foregroundStyle(categoryColors(name)[0])
                                             .padding(.horizontal, 8).padding(.vertical, 4)
                                             .background(Capsule().fill(categoryColors(name)[0].opacity(0.18)))
@@ -682,8 +683,8 @@ struct StatsView: View {
                                 Text(money(total, symbol: symbol))
                                     .font(.headline.weight(.heavy))
                                     .foregroundStyle(total < 0 ? SD.coral : .white)
-                                    .lineLimit(1).minimumScaleFactor(0.65)
-                                Text(name).font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.65))
+                                    .lineLimit(1).minimumScaleFactor(0.8)
+                                Text(name).font(.footnote.weight(.medium)).foregroundStyle(.white)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(16).glassCard(radius: 22)
@@ -711,18 +712,18 @@ struct StatsView: View {
         VStack(alignment: .leading, spacing: 6) {
             Capsule().fill(gradient).frame(width: 34, height: 6)
             Text(value).font(.title3.weight(.heavy)).foregroundStyle(.white)
-                .lineLimit(1).minimumScaleFactor(0.55)
-            Text(title).font(.caption2.weight(.medium)).foregroundStyle(.white.opacity(0.65))
+                .lineLimit(1).minimumScaleFactor(0.8)
+            Text(title).font(.footnote.weight(.medium)).foregroundStyle(.white)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14).glassCard(radius: 20)
     }
     private func monthBar(label: String, value: Double, maxVal: Double, gradient: LinearGradient) -> some View {
         HStack(spacing: 8) {
-            Text(label).font(.caption2.weight(.bold)).foregroundStyle(.white.opacity(0.6))
+            Text(label).font(.footnote.weight(.bold)).foregroundStyle(.white)
                 .frame(width: 26, alignment: .leading)
             GradientBar(fraction: value / maxVal, gradient: gradient, height: 8)
-            Text(money(value, symbol: symbol)).font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.85))
+            Text(money(value, symbol: symbol)).font(.footnote.weight(.semibold)).foregroundStyle(.white)
                 .frame(minWidth: 62, alignment: .trailing)
         }
     }
@@ -765,7 +766,7 @@ struct MoreView: View {
                         GradientBar(fraction: budget > 0 ? min(store.monthExpense / budget, 1) : 0,
                                     gradient: SD.income)
                         Text("\(money(store.monthExpense, symbol: symbol)) spent this month")
-                            .font(.caption).foregroundStyle(.white.opacity(0.65))
+                            .font(.footnote.weight(.semibold)).foregroundStyle(.white)
                     }
                     .padding(20).glassCard()
 
@@ -809,11 +810,11 @@ struct MoreView: View {
                                 .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(SD.hero))
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Selavu Diary v1.0.0").font(.headline).foregroundStyle(.white)
-                                Text("By Workflow Tamizha").font(.caption).foregroundStyle(.white.opacity(0.65))
+                                Text("By Workflow Tamizha").font(.footnote.weight(.semibold)).foregroundStyle(.white)
                             }
                         }
                         Text("Free forever. No login, no payments, no tracking. Everything is stored only on this iPhone.")
-                            .font(.footnote).foregroundStyle(.white.opacity(0.7))
+                            .font(.footnote).foregroundStyle(.white)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(20).glassCard()
@@ -868,7 +869,7 @@ struct EditorView: View {
                             } label: {
                                 Label(t.rawValue, systemImage: t == .income ? "arrow.down.left" : "arrow.up.right")
                                     .font(.headline)
-                                    .foregroundStyle(type == t ? .white : .white.opacity(0.65))
+                                    .foregroundStyle(type == t ? .white : .white)
                                     .frame(maxWidth: .infinity).padding(.vertical, 13)
                                     .background {
                                         if type == t {
@@ -886,9 +887,9 @@ struct EditorView: View {
                     // Amount hero
                     VStack(spacing: 6) {
                         Text(type == .income ? "AMOUNT RECEIVED" : "AMOUNT SPENT")
-                            .font(.caption.weight(.heavy)).tracking(1.4).foregroundStyle(.white.opacity(0.7))
+                            .font(.footnote.weight(.heavy)).tracking(1.4).foregroundStyle(.white)
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
-                            Text(symbol).font(.title.weight(.bold)).foregroundStyle(.white.opacity(0.8))
+                            Text(symbol).font(.title.weight(.bold)).foregroundStyle(.white)
                             TextField("0", text: $amountText)
                                 .keyboardType(.decimalPad)
                                 .font(.system(size: 46, weight: .heavy, design: .rounded))
@@ -911,7 +912,7 @@ struct EditorView: View {
 
                     VStack(alignment: .leading, spacing: 12) {
                         Label("Category", systemImage: "square.grid.2x2.fill")
-                            .font(.subheadline.weight(.bold)).foregroundStyle(.white.opacity(0.85))
+                            .font(.subheadline.weight(.bold)).foregroundStyle(.white)
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 10)], spacing: 10) {
                             ForEach(categories, id: \.self) { c in
                                 Chip(label: c, icon: categoryIcon(c), selected: category == c,
@@ -924,7 +925,7 @@ struct EditorView: View {
 
                     VStack(alignment: .leading, spacing: 12) {
                         Label("Account", systemImage: "wallet.pass.fill")
-                            .font(.subheadline.weight(.bold)).foregroundStyle(.white.opacity(0.85))
+                            .font(.subheadline.weight(.bold)).foregroundStyle(.white)
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 10)], spacing: 10) {
                             ForEach(accountNames, id: \.self) { a in
                                 Chip(label: a, icon: accountIcon(a), selected: account == a, fill: true) { account = a }
@@ -937,7 +938,7 @@ struct EditorView: View {
                     VStack(spacing: 14) {
                         HStack {
                             Label("Date", systemImage: "calendar")
-                                .font(.subheadline.weight(.bold)).foregroundStyle(.white.opacity(0.85))
+                                .font(.subheadline.weight(.bold)).foregroundStyle(.white)
                             Spacer()
                             DatePicker("", selection: $date, displayedComponents: .date)
                                 .labelsHidden().tint(SD.cyan).colorScheme(.dark)
@@ -962,7 +963,7 @@ struct EditorView: View {
                             .font(.headline).foregroundStyle(.white)
                             .frame(maxWidth: .infinity).padding(.vertical, 17)
                             .background(RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                .fill(valid ? typeGradient : LinearGradient(colors: [.gray.opacity(0.5), .gray.opacity(0.35)], startPoint: .leading, endPoint: .trailing)))
+                                .fill(valid ? typeGradient : LinearGradient(colors: [Color(hex: 0x475569), Color(hex: 0x334155)], startPoint: .leading, endPoint: .trailing)))
                             .shadow(color: valid ? (type == .income ? SD.teal : SD.orange).opacity(0.55) : .clear, radius: 16, y: 8)
                     }
                     .buttonStyle(.plain)
@@ -976,7 +977,7 @@ struct EditorView: View {
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }.foregroundStyle(.white.opacity(0.85))
+                    Button("Cancel") { dismiss() }.foregroundStyle(.white)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") { save() }.fontWeight(.bold).disabled(!valid)
@@ -1006,7 +1007,7 @@ struct EditorView: View {
                                           @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Label(label, systemImage: icon)
-                .font(.subheadline.weight(.bold)).foregroundStyle(.white.opacity(0.85))
+                .font(.subheadline.weight(.bold)).foregroundStyle(.white)
             content().font(.body.weight(.medium))
         }
         .frame(maxWidth: .infinity, alignment: .leading)

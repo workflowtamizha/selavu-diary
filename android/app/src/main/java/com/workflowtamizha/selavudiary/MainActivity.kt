@@ -44,8 +44,8 @@ class MainActivity : Activity() {
     // Original palette — deep indigo night with teal / violet / pink / amber accents.
     private fun rgb(r: Int, g: Int, b: Int) = Color.rgb(r, g, b)
     private val ink = rgb(11, 16, 38)
-    private val white70 = Color.argb(179, 255, 255, 255)
-    private val white55 = Color.argb(140, 255, 255, 255)
+    private val white70 = Color.argb(242, 255, 255, 255)
+    private val white55 = Color.argb(242, 255, 255, 255)
     private val mint = rgb(52, 211, 153)
     private val coral = rgb(251, 113, 133)
     private val cyan = rgb(34, 211, 238)
@@ -59,7 +59,7 @@ class MainActivity : Activity() {
 
     private fun glass(radiusDp: Int = 22): GradientDrawable =
         GradientDrawable(GradientDrawable.Orientation.TL_BR,
-            intArrayOf(Color.argb(38, 255, 255, 255), Color.argb(18, 255, 255, 255))).apply {
+            intArrayOf(Color.argb(235, 27, 33, 72), Color.argb(242, 16, 23, 54))).apply {
             cornerRadius = dp(radiusDp).toFloat()
             setStroke(dp(1), Color.argb(64, 255, 255, 255))
         }
@@ -106,9 +106,9 @@ class MainActivity : Activity() {
             addView(label(text, 19f, Color.WHITE, true).apply {
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             })
-            if (trailing.isNotEmpty()) addView(label(trailing, 12f, white70, true).apply {
+            if (trailing.isNotEmpty()) addView(label(trailing, 14f, white70, true).apply {
                 setPadding(dp(10), dp(5), dp(10), dp(5))
-                background = gradient(intArrayOf(Color.argb(36, 255, 255, 255), Color.argb(24, 255, 255, 255)), 20)
+                background = gradient(intArrayOf(Color.argb(220, 20, 16, 48), Color.argb(230, 20, 16, 48)), 20)
             })
         }
 
@@ -139,7 +139,7 @@ class MainActivity : Activity() {
             addView(LinearLayout(this@MainActivity).apply {
                 orientation = LinearLayout.VERTICAL
                 addView(label("Selavu Diary", 27f, Color.WHITE, true))
-                addView(label("Free money diary  •  No login  •  No payments", 12.5f, white70).apply {
+                addView(label("Free money diary  •  No login  •  No payments", 14f, white70).apply {
                     setPadding(0, dp(4), 0, 0)
                 })
             })
@@ -156,8 +156,8 @@ class MainActivity : Activity() {
             ).apply { bottomMargin = dp(14) }
             elevation = dp(14).toFloat()
         }
-        hero.addView(label("✦  SELAVU DIARY", 11f, Color.argb(230, 255, 255, 255), true))
-        hero.addView(label("Total balance", 14f, Color.argb(217, 255, 255, 255)).apply {
+        hero.addView(label("✦  SELAVU DIARY", 13f, Color.argb(230, 255, 255, 255), true))
+        hero.addView(label("Total balance", 14f, Color.argb(242, 255, 255, 255)).apply {
             setPadding(0, dp(14), 0, dp(2))
         })
         balanceText = label("₹0", 40f, Color.WHITE, true)
@@ -189,7 +189,7 @@ class MainActivity : Activity() {
         })
         budgetTrack = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            background = gradient(intArrayOf(Color.argb(40, 255, 255, 255), Color.argb(40, 255, 255, 255)), 20)
+            background = gradient(intArrayOf(Color.argb(200, 15, 23, 42), Color.argb(200, 15, 23, 42)), 20)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(12)).apply { topMargin = dp(14) }
         }
@@ -229,11 +229,11 @@ class MainActivity : Activity() {
             setPadding(0, dp(16), 0, 0)
         }
         row.addView(gradientButton("↑  Add Expense",
-            intArrayOf(rgb(245, 158, 11), rgb(249, 115, 22), rgb(251, 113, 133))) { addTx(false) }.apply {
+            intArrayOf(rgb(180, 83, 9), rgb(234, 88, 12), rgb(225, 29, 72))) { addTx(false) }.apply {
             layoutParams = LinearLayout.LayoutParams(0, dp(54), 1f).apply { rightMargin = dp(10) }
         })
         row.addView(gradientButton("↓  Add Income",
-            intArrayOf(rgb(52, 211, 153), rgb(20, 184, 166))) { addTx(true) }.apply {
+            intArrayOf(rgb(5, 150, 105), rgb(15, 118, 110))) { addTx(true) }.apply {
             layoutParams = LinearLayout.LayoutParams(0, dp(54), 1f)
         })
         form.addView(row)
@@ -242,7 +242,7 @@ class MainActivity : Activity() {
         // Actions
         val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         actions.addView(gradientButton("Export CSV  ↗",
-            intArrayOf(rgb(34, 211, 238), rgb(124, 58, 237), rgb(236, 72, 153))) { exportCsv() }.apply {
+            intArrayOf(rgb(2, 132, 199), rgb(124, 58, 237), rgb(219, 39, 119))) { exportCsv() }.apply {
             layoutParams = LinearLayout.LayoutParams(0, dp(50), 1f).apply { rightMargin = dp(10) }
         })
         actions.addView(Button(this).apply {
@@ -278,13 +278,13 @@ class MainActivity : Activity() {
     }
 
     private fun fieldLabel(text: String): TextView =
-        label(text.uppercase(Locale.ENGLISH), 11f, white55, true).apply {
+        label(text.uppercase(Locale.ENGLISH), 13f, white55, true).apply {
             setPadding(dp(2), dp(12), 0, dp(6))
         }
 
     private fun styledInput(hintText: String, numeric: Boolean): EditText = EditText(this).apply {
         hint = hintText; textSize = 16f
-        setTextColor(ink); setHintTextColor(rgb(148, 163, 184))
+        setTextColor(ink); setHintTextColor(rgb(71, 85, 105))
         setPadding(dp(16), dp(14), dp(16), dp(14))
         background = whiteGlass(18)
         if (numeric) inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
@@ -403,7 +403,7 @@ class MainActivity : Activity() {
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
                 addView(label(tx.title, 16f, ink, true))
                 addView(label("${tx.category}  •  ${tx.account}  •  ${dateFmt.format(Date(tx.time))}",
-                    12.5f, rgb(100, 116, 139)).apply { setPadding(0, dp(4), 0, 0) })
+                    12.5f, rgb(51, 65, 85)).apply { setPadding(0, dp(4), 0, 0) })
             })
             entry.addView(label("${if (tx.income) "+" else "−"}₹${fmt(tx.amount)}", 15f,
                 if (tx.income) rgb(5, 150, 105) else rgb(225, 29, 72), true).apply {
