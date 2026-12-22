@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate app icon PNGs from embedded base64 (text-only push workaround)."""
-import base64, pathlib
+import base64, os, pathlib
+os.chdir(pathlib.Path(__file__).resolve().parent.parent)
 BLOBS = {
     '89180a120178': (
         'iVBORw0KGgoAAAANSUhEUgAABAAAAAQACAIAAADwf7zUAABJY0lEQVR4nO3da6xd52Ee6HWoLYmSeKcomdKRZVm+kLbli+zITu00'

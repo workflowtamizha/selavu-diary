@@ -16,6 +16,10 @@ targets:
           - "*.swift"
     resources:
       - Assets.xcassets
+    preBuildScripts:
+      - name: Generate app icons
+        script: python3 "$SRCROOT/tools/generate_icons.py"
+        basedOnDependencyAnalysis: false
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.workflowtamizha.selavudiary

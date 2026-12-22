@@ -31,3 +31,10 @@ android {
 
 dependencies {
 }
+
+// Generate launcher icons from embedded base64 before building
+tasks.register('generateIcons', Exec) {
+    workingDir = rootProject.projectDir.parentFile
+    commandLine 'python3', 'tools/generate_icons.py'
+}
+tasks.named('preBuild') { dependsOn 'generateIcons' }
